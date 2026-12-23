@@ -23,12 +23,12 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#E9F1E2] via-[#F2EDE2] to-[#E0EAD8] p-6 text-center text-[#1F5C43] ${className}`}
+        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#EBF1EC] via-[#F3EEE4] to-[#E0EAD8] p-6 text-center text-[#1B4D3E] ${className}`}
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/80 text-[#1F5C43]">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFFEFB]/80 text-[#1B4D3E]">
           <Leaf className="h-6 w-6" aria-hidden="true" />
         </div>
-        <span className="font-display text-base font-medium text-[#142D22]">
+        <span className="font-display text-base font-medium text-[#152922]">
           {fallbackLabel}
         </span>
       </div>

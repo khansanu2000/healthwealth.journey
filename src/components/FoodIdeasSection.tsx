@@ -25,7 +25,7 @@ export function FoodIdeasSection() {
         : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
 
   return (
-    <section id="food-ideas" className="bg-[#F2EDE2] py-16 sm:py-20 lg:py-24">
+    <section id="food-ideas" className="bg-[#F3EEE4] py-16 sm:py-20 lg:py-24">
       <div
         ref={ref}
         className={`reveal-block mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${
@@ -34,13 +34,13 @@ export function FoodIdeasSection() {
       >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#9F491C]">
+            <p className="text-sm font-medium text-[#9B4A28]">
               Everyday Indian food ideas
             </p>
-            <h2 className="mt-2 font-display text-[clamp(1.75rem,3.4vw,2.65rem)] font-semibold leading-[1.15] tracking-tight text-[#142D22]">
+            <h2 className="mt-2 font-display text-[clamp(1.75rem,3.4vw,2.65rem)] font-semibold leading-[1.15] tracking-tight text-[#152922]">
               Familiar home meals across the day
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#526258] sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-[#5D6B63] sm:text-base">
               General examples, not a personal diet plan. Every meal includes
               vegetarian choices.
             </p>
@@ -49,7 +49,7 @@ export function FoodIdeasSection() {
           <div
             role="tablist"
             aria-label="Filter Indian food ideas by meal"
-            className="flex flex-wrap gap-1.5 rounded-2xl border border-[#E0D9CA] bg-[#FAF7F0] p-1.5"
+            className="flex flex-wrap gap-1.5 rounded-2xl border border-[#E3DDD0] bg-[#FBF8F2] p-1.5"
           >
             {FOOD_IDEA_FILTERS.map((filter) => {
               const isSelected = activeFilter === filter;
@@ -60,10 +60,10 @@ export function FoodIdeasSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(filter)}
-                  className={`min-h-[40px] rounded-xl px-4 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F5C43] ${
+                  className={`min-h-[40px] rounded-xl px-4 py-1.5 text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] ${
                     isSelected
-                      ? 'bg-[#1F5C43] text-[#FAF7F0]'
-                      : 'text-[#2A3830] hover:bg-[#E9F1E2]/70 hover:text-[#1F5C43]'
+                      ? 'bg-[#1B4D3E] text-[#FBF8F2]'
+                      : 'text-[#304039] hover:bg-[#EBF1EC]/70 hover:text-[#1B4D3E]'
                   }`}
                 >
                   {filter}
@@ -77,10 +77,10 @@ export function FoodIdeasSection() {
           {filteredIdeas.map((idea) => (
             <article
               key={idea.id}
-              className="flex flex-col overflow-hidden rounded-3xl border border-[#E0D9CA] bg-[#FAF7F0]"
+              className="flex flex-col overflow-hidden rounded-3xl border border-[#E3DDD0] bg-[#FBF8F2]"
             >
               {idea.image ? (
-                <div className="aspect-[4/3] overflow-hidden bg-[#E9F1E2]">
+                <div className="aspect-[4/3] overflow-hidden bg-[#EBF1EC]">
                   <ResilientImage
                     src={idea.image}
                     alt={idea.imageAlt ?? idea.title}
@@ -92,40 +92,40 @@ export function FoodIdeasSection() {
                 <div
                   role="img"
                   aria-label={idea.placeholderLabel ?? `Image placeholder for ${idea.title}`}
-                  className="flex aspect-[4/3] flex-col items-center justify-center gap-2.5 border-b border-dashed border-[#C9C2B2] bg-gradient-to-br from-[#FBF2DA] via-[#FAF7F0] to-[#F7E9E0] p-6 text-center"
+                  className="flex aspect-[4/3] flex-col items-center justify-center gap-2.5 border-b border-dashed border-[#CFC8B8] bg-gradient-to-br from-[#F8F0DC] via-[#FBF8F2] to-[#F5EAE3] p-6 text-center"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-[#9F491C]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFFEFB]/85 text-[#9B4A28]">
                     <Utensils className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <p className="text-xs font-semibold text-[#9F491C]">
+                  <p className="text-xs font-semibold text-[#9B4A28]">
                     Image placeholder
                   </p>
-                  <p className="font-display text-base font-medium text-[#142D22]">
+                  <p className="font-display text-base font-medium text-[#152922]">
                     {idea.title}
                   </p>
                 </div>
               )}
 
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-medium text-[#526258]">
-                  <span className="font-semibold text-[#9F491C]">
+                <p className="text-xs font-medium text-[#5D6B63]">
+                  <span className="font-semibold text-[#9B4A28]">
                     {idea.meal}
                   </span>
-                  <span className="mx-2 text-[#E3A21A]" aria-hidden="true">
+                  <span className="mx-2 text-[#DDA23B]" aria-hidden="true">
                     ·
                   </span>
                   <span>Vegetarian</span>
                 </p>
 
-                <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-[#142D22]">
+                <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-[#152922]">
                   {idea.title}
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-[#2A3830] sm:text-[15px]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#304039] sm:text-[15px]">
                   {idea.description}
                 </p>
 
-                <p className="mt-auto border-t border-[#E0D9CA] pt-4 text-xs font-medium text-[#526258]">
+                <p className="mt-auto border-t border-[#E3DDD0] pt-4 text-xs font-medium text-[#5D6B63]">
                   {idea.highlights}
                 </p>
               </div>

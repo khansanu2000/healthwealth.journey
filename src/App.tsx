@@ -44,10 +44,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] text-[#2A3830]">
+    <div className="min-h-screen bg-[#FBF8F2] text-[#304039]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-[#1F5C43] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FAF7F0]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-[#1B4D3E] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FBF8F2]"
       >
         Skip to main content
       </a>
@@ -56,7 +56,7 @@ export default function App() {
 
       <main id="main-content">
         <HeroSection />
-        <PatternDivider tone="cream" />
+        <PatternDivider tone="surface" />
         <AboutSection />
         <ServicesSection onSelectGoal={handleSelectGoalFromService} />
         <ProcessSection />

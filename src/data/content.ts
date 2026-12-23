@@ -47,6 +47,11 @@ export interface ThaliOption {
   id: string;
   label: string;
   note: string;
+  unit: string;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
   nonVeg?: boolean;
 }
 
@@ -73,31 +78,34 @@ export const NAV_LINKS = [
 ] as const;
 
 export const THALI_PRODUCE_OPTIONS: ThaliOption[] = [
-  { id: 'bhindi', label: 'Bhindi', note: 'Lightly sautéed okra sabzi' },
-  { id: 'palak', label: 'Palak', note: 'Iron-rich leafy spinach' },
-  { id: 'lauki', label: 'Lauki', note: 'Cooling bottle gourd sabzi' },
-  { id: 'cucumber', label: 'Cucumber', note: 'Crisp kachumber salad' },
-  { id: 'guava', label: 'Guava', note: 'Fresh seasonal fruit' },
+  { id: 'bhindi', label: 'Bhindi', note: 'Lightly sautéed okra sabzi', unit: '1 katori', calories: 95, protein: 2.2, carbs: 10, fat: 5.2 },
+  { id: 'palak', label: 'Palak', note: 'Iron-rich leafy spinach', unit: '1 katori', calories: 85, protein: 3.5, carbs: 6.5, fat: 5 },
+  { id: 'lauki', label: 'Lauki', note: 'Cooling bottle gourd sabzi', unit: '1 katori', calories: 75, protein: 1.5, carbs: 7.5, fat: 4.2 },
+  { id: 'cucumber', label: 'Cucumber', note: 'Crisp kachumber salad', unit: '1 bowl', calories: 30, protein: 1.2, carbs: 6, fat: 0.2 },
+  { id: 'guava', label: 'Guava', note: 'Fresh seasonal fruit', unit: '1 medium', calories: 68, protein: 2.5, carbs: 14, fat: 0.9 },
 ];
 
 export const THALI_PROTEIN_OPTIONS: ThaliOption[] = [
-  { id: 'dal', label: 'Dal', note: 'Homestyle lentil bowl' },
-  { id: 'rajma', label: 'Rajma', note: 'Red kidney beans curry' },
-  { id: 'chana', label: 'Chana', note: 'Chickpea sabzi or sundal' },
-  { id: 'paneer', label: 'Paneer', note: 'Lightly tossed cottage cheese' },
-  { id: 'curd', label: 'Curd', note: 'Fresh plain dahi katori' },
-  { id: 'sprouts', label: 'Sprouts', note: 'Moong or matki sprouts' },
-  { id: 'eggs', label: 'Eggs', note: 'Boiled or bhurji style', nonVeg: true },
-  { id: 'fish', label: 'Fish', note: 'Pan-seared or home curry', nonVeg: true },
-  { id: 'chicken', label: 'Chicken', note: 'Grilled or homestyle gravy', nonVeg: true },
+  { id: 'dal', label: 'Dal', note: 'Homestyle lentil bowl', unit: '1 katori', calories: 150, protein: 7.5, carbs: 20, fat: 4.5 },
+  { id: 'rajma', label: 'Rajma', note: 'Red kidney beans curry', unit: '1 katori', calories: 185, protein: 8.5, carbs: 27, fat: 4.8 },
+  { id: 'chana', label: 'Chana', note: 'Chickpea sabzi or sundal', unit: '1 katori', calories: 210, protein: 9, carbs: 30, fat: 6 },
+  { id: 'paneer', label: 'Paneer', note: 'Lightly tossed cottage cheese', unit: '100 g', calories: 265, protein: 18, carbs: 4, fat: 20 },
+  { id: 'curd', label: 'Curd', note: 'Fresh plain dahi katori', unit: '1 katori', calories: 95, protein: 5, carbs: 7, fat: 5 },
+  { id: 'sprouts', label: 'Sprouts', note: 'Moong or matki sprouts', unit: '1 katori', calories: 90, protein: 7, carbs: 15, fat: 0.5 },
+  { id: 'eggs', label: 'Boiled Eggs', note: 'Simple high-protein side', unit: '2 eggs', calories: 156, protein: 12.6, carbs: 1.2, fat: 10.6, nonVeg: true },
+  { id: 'egg-bhurji', label: 'Egg Bhurji', note: 'Spiced scrambled eggs', unit: '2 eggs', calories: 195, protein: 13, carbs: 4, fat: 14, nonVeg: true },
+  { id: 'grilled-chicken', label: 'Grilled Chicken', note: 'Lightly spiced breast pieces', unit: '100 g', calories: 165, protein: 28, carbs: 1, fat: 5, nonVeg: true },
+  { id: 'chicken-curry', label: 'Chicken Curry', note: 'Home-style light gravy', unit: '1 katori', calories: 225, protein: 22, carbs: 6, fat: 12.5, nonVeg: true },
+  { id: 'fish', label: 'Fish Curry', note: 'Home-style fish piece & gravy', unit: '100 g', calories: 175, protein: 21, carbs: 2, fat: 9, nonVeg: true },
+  { id: 'prawns', label: 'Prawns Masala', note: 'Lightly sautéed prawns', unit: '100 g', calories: 145, protein: 20, carbs: 3, fat: 5.5, nonVeg: true },
 ];
 
 export const THALI_GRAIN_OPTIONS: ThaliOption[] = [
-  { id: 'roti', label: 'Roti', note: 'Whole wheat phulka' },
-  { id: 'rice', label: 'Rice', note: 'Steamed or hand-pounded' },
-  { id: 'jowar', label: 'Jowar', note: 'Sorghum millet bhakri' },
-  { id: 'bajra', label: 'Bajra', note: 'Pearl millet roti' },
-  { id: 'ragi', label: 'Ragi', note: 'Finger millet roti or mudde' },
+  { id: 'roti', label: 'Roti', note: 'Whole wheat phulka', unit: '2 rotis', calories: 200, protein: 6, carbs: 40, fat: 1.6 },
+  { id: 'rice', label: 'Rice', note: 'Steamed or hand-pounded', unit: '1 katori', calories: 195, protein: 4, carbs: 42, fat: 0.5 },
+  { id: 'jowar', label: 'Jowar', note: 'Sorghum millet bhakri', unit: '1 bhakri', calories: 110, protein: 3.2, carbs: 22, fat: 0.7 },
+  { id: 'bajra', label: 'Bajra', note: 'Pearl millet roti', unit: '1 roti', calories: 120, protein: 3.5, carbs: 21.5, fat: 1.5 },
+  { id: 'ragi', label: 'Ragi', note: 'Finger millet roti or mudde', unit: '1 roti', calories: 105, protein: 2.6, carbs: 21.5, fat: 0.6 },
 ];
 
 export const FOOD_IDEA_FILTERS: MealCategory[] = [

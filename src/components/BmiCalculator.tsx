@@ -14,28 +14,28 @@ function getBmiCategory(bmi: number): BmiCategory {
   if (bmi < 18.5) {
     return {
       label: 'Below typical adult range (Underweight)',
-      barColor: '#E3A21A',
-      textColor: '#7A5608',
+      barColor: '#DDA23B',
+      textColor: '#765214',
     };
   }
   if (bmi < 25) {
     return {
       label: 'Within standard adult range',
-      barColor: '#1F5C43',
-      textColor: '#1F5C43',
+      barColor: '#1B4D3E',
+      textColor: '#1B4D3E',
     };
   }
   if (bmi < 30) {
     return {
       label: 'Above standard adult range (Overweight)',
-      barColor: '#E3A21A',
-      textColor: '#7A5608',
+      barColor: '#DDA23B',
+      textColor: '#765214',
     };
   }
   return {
     label: 'Higher adult range (Obese category)',
-    barColor: '#C4622D',
-    textColor: '#9F491C',
+    barColor: '#B95E38',
+    textColor: '#9B4A28',
   };
 }
 
@@ -102,15 +102,15 @@ export function BmiCalculator() {
   return (
     <div
       id="bmi-calculator"
-      className="flex h-full flex-col rounded-3xl border border-[#E0D9CA] bg-[#FAF7F0] p-6 sm:p-8"
+      className="flex h-full flex-col rounded-3xl border border-[#E3DDD0] bg-[#FBF8F2] p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="inline-flex items-center gap-2 text-sm font-medium text-[#9F491C]">
+          <p className="inline-flex items-center gap-2 text-sm font-medium text-[#9B4A28]">
             <Scale className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>BMI calculator</span>
           </p>
-          <h3 className="mt-2 font-display text-2xl font-semibold leading-snug text-[#142D22] sm:text-[1.75rem]">
+          <h3 className="mt-2 font-display text-2xl font-semibold leading-snug text-[#152922] sm:text-[1.75rem]">
             Quick adult BMI estimate
           </h3>
         </div>
@@ -118,16 +118,16 @@ export function BmiCalculator() {
         <div
           role="group"
           aria-label="Height unit"
-          className="inline-flex rounded-lg border border-[#E0D9CA] bg-[#F2EDE2] p-0.5"
+          className="inline-flex rounded-lg border border-[#E3DDD0] bg-[#F3EEE4] p-0.5"
         >
           <button
             type="button"
             aria-pressed={unit === 'cm'}
             onClick={() => setUnit('cm')}
-            className={`min-h-[34px] rounded-md px-3 text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F5C43] ${
+            className={`min-h-[34px] rounded-md px-3 text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] ${
               unit === 'cm'
-                ? 'bg-[#1F5C43] text-[#FAF7F0]'
-                : 'text-[#2A3830] hover:text-[#142D22]'
+                ? 'bg-[#1B4D3E] text-[#FBF8F2]'
+                : 'text-[#304039] hover:text-[#152922]'
             }`}
           >
             cm
@@ -136,10 +136,10 @@ export function BmiCalculator() {
             type="button"
             aria-pressed={unit === 'ft'}
             onClick={() => setUnit('ft')}
-            className={`min-h-[34px] rounded-md px-3 text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F5C43] ${
+            className={`min-h-[34px] rounded-md px-3 text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] ${
               unit === 'ft'
-                ? 'bg-[#1F5C43] text-[#FAF7F0]'
-                : 'text-[#2A3830] hover:text-[#142D22]'
+                ? 'bg-[#1B4D3E] text-[#FBF8F2]'
+                : 'text-[#304039] hover:text-[#152922]'
             }`}
           >
             ft / in
@@ -147,17 +147,17 @@ export function BmiCalculator() {
         </div>
       </div>
 
-      <p className="mt-2 text-sm leading-relaxed text-[#526258]">
+      <p className="mt-2 text-sm leading-relaxed text-[#5D6B63]">
         A simple height-to-weight screening estimate for healthy adults—not a
         diagnosis or measure of muscle mass.
       </p>
 
-      <div className="mt-6 rounded-2xl border border-[#E0D9CA] bg-white p-5">
+      <div className="mt-6 rounded-2xl border border-[#E3DDD0] bg-[#FFFEFB] p-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label
               htmlFor="bmi-weight-kg"
-              className="block text-sm font-semibold text-[#142D22]"
+              className="block text-sm font-semibold text-[#152922]"
             >
               Weight (kg)
             </label>
@@ -171,7 +171,7 @@ export function BmiCalculator() {
               value={weightInput}
               onChange={(event) => setWeightInput(event.target.value)}
               placeholder="e.g. 65"
-              className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#C9C2B2] bg-[#FAF7F0] px-3.5 text-base font-semibold tabular-nums text-[#142D22] placeholder:text-[#78857C] focus:border-[#1F5C43] focus:outline-2 focus:outline-offset-0 focus:outline-[#1F5C43]/30"
+              className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#CFC8B8] bg-[#FBF8F2] px-3.5 text-base font-semibold tabular-nums text-[#152922] placeholder:text-[#78857C] focus:border-[#1B4D3E] focus:outline-2 focus:outline-offset-0 focus:outline-[#1B4D3E]/30"
             />
           </div>
 
@@ -179,7 +179,7 @@ export function BmiCalculator() {
             <div>
               <label
                 htmlFor="bmi-height-cm"
-                className="block text-sm font-semibold text-[#142D22]"
+                className="block text-sm font-semibold text-[#152922]"
               >
                 Height (cm)
               </label>
@@ -193,7 +193,7 @@ export function BmiCalculator() {
                 value={heightCmInput}
                 onChange={(event) => setHeightCmInput(event.target.value)}
                 placeholder="e.g. 170"
-                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#C9C2B2] bg-[#FAF7F0] px-3.5 text-base font-semibold tabular-nums text-[#142D22] placeholder:text-[#78857C] focus:border-[#1F5C43] focus:outline-2 focus:outline-offset-0 focus:outline-[#1F5C43]/30"
+                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#CFC8B8] bg-[#FBF8F2] px-3.5 text-base font-semibold tabular-nums text-[#152922] placeholder:text-[#78857C] focus:border-[#1B4D3E] focus:outline-2 focus:outline-offset-0 focus:outline-[#1B4D3E]/30"
               />
             </div>
           ) : (
@@ -201,7 +201,7 @@ export function BmiCalculator() {
               <div>
                 <label
                   htmlFor="bmi-height-ft"
-                  className="block text-sm font-semibold text-[#142D22]"
+                  className="block text-sm font-semibold text-[#152922]"
                 >
                   Feet
                 </label>
@@ -214,13 +214,13 @@ export function BmiCalculator() {
                   step="1"
                   value={feetInput}
                   onChange={(event) => setFeetInput(event.target.value)}
-                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#C9C2B2] bg-[#FAF7F0] px-3 text-base font-semibold tabular-nums text-[#142D22] focus:border-[#1F5C43] focus:outline-2 focus:outline-offset-0 focus:outline-[#1F5C43]/30"
+                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#CFC8B8] bg-[#FBF8F2] px-3 text-base font-semibold tabular-nums text-[#152922] focus:border-[#1B4D3E] focus:outline-2 focus:outline-offset-0 focus:outline-[#1B4D3E]/30"
                 />
               </div>
               <div>
                 <label
                   htmlFor="bmi-height-in"
-                  className="block text-sm font-semibold text-[#142D22]"
+                  className="block text-sm font-semibold text-[#152922]"
                 >
                   Inches
                 </label>
@@ -233,20 +233,20 @@ export function BmiCalculator() {
                   step="0.5"
                   value={inchesInput}
                   onChange={(event) => setInchesInput(event.target.value)}
-                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#C9C2B2] bg-[#FAF7F0] px-3 text-base font-semibold tabular-nums text-[#142D22] focus:border-[#1F5C43] focus:outline-2 focus:outline-offset-0 focus:outline-[#1F5C43]/30"
+                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#CFC8B8] bg-[#FBF8F2] px-3 text-base font-semibold tabular-nums text-[#152922] focus:border-[#1B4D3E] focus:outline-2 focus:outline-offset-0 focus:outline-[#1B4D3E]/30"
                 />
               </div>
             </div>
           )}
         </div>
 
-        <div aria-live="polite" className="mt-6 border-t border-[#E0D9CA] pt-5">
+        <div aria-live="polite" className="mt-6 border-t border-[#E3DDD0] pt-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <p className="text-xs font-medium text-[#526258]">
+              <p className="text-xs font-medium text-[#5D6B63]">
                 Estimated BMI
               </p>
-              <p className="mt-0.5 font-display text-4xl font-semibold tabular-nums text-[#142D22]">
+              <p className="mt-0.5 font-display text-4xl font-semibold tabular-nums text-[#152922]">
                 {bmiRounded}
               </p>
             </div>
@@ -261,22 +261,22 @@ export function BmiCalculator() {
           </div>
 
           <div className="mt-4">
-            <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#E0D9CA]">
+            <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#E3DDD0]">
               <div className="flex h-full w-full">
-                <div className="h-full w-[14%] bg-[#E3A21A]/80" />
-                <div className="h-full w-[26%] bg-[#1F5C43]" />
-                <div className="h-full w-[20%] bg-[#E3A21A]" />
-                <div className="h-full w-[40%] bg-[#C4622D]" />
+                <div className="h-full w-[14%] bg-[#DDA23B]/80" />
+                <div className="h-full w-[26%] bg-[#1B4D3E]" />
+                <div className="h-full w-[20%] bg-[#DDA23B]" />
+                <div className="h-full w-[40%] bg-[#B95E38]" />
               </div>
               {isValid && (
                 <div
                   aria-hidden="true"
-                  className="absolute top-1/2 h-4 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#142D22] ring-2 ring-white"
+                  className="absolute top-1/2 h-4 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#152922] ring-2 ring-white"
                   style={{ left: `${markerPercent}%` }}
                 />
               )}
             </div>
-            <div className="mt-1.5 flex justify-between text-[11px] tabular-nums text-[#526258]">
+            <div className="mt-1.5 flex justify-between text-[11px] tabular-nums text-[#5D6B63]">
               <span>15</span>
               <span>18.5</span>
               <span>25</span>
@@ -285,7 +285,7 @@ export function BmiCalculator() {
             </div>
           </div>
 
-          <p className="mt-4 text-xs leading-relaxed text-[#526258]">
+          <p className="mt-4 text-xs leading-relaxed text-[#5D6B63]">
             Based on standard adult WHO ranges. Doctors in India sometimes
             consider lower thresholds for South Asian adults. If you are
             pregnant, athletic, or have a medical condition, please ask your
@@ -299,7 +299,7 @@ export function BmiCalculator() {
           href={discussUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#E3A21A] px-5 py-2.5 text-sm font-semibold text-[#142D22] transition-colors duration-150 hover:bg-[#CE9112] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F5C43] sm:w-auto"
+          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#DDA23B] px-5 py-2.5 text-sm font-semibold text-[#152922] transition-colors duration-150 hover:bg-[#CA902C] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] sm:w-auto"
         >
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Discuss on WhatsApp</span>
