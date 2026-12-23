@@ -105,6 +105,18 @@ export function BookingSection({
               ready to send. Nothing you enter here is saved on this website.
             </p>
 
+            <a
+              href={buildWhatsAppUrl(
+                `Hi ${SITE_CONFIG.practitionerName}, I'd like to book a nutrition consultation with ${SITE_CONFIG.brandName}.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#1F5C43] underline decoration-[#E3A21A] underline-offset-4 transition-colors hover:text-[#9F491C] tabular-nums focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F5C43]"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>WhatsApp: {SITE_CONFIG.whatsappDisplay}</span>
+            </a>
+
             <div className="mt-8 border-t border-[#E0D9CA] pt-6">
               <p className="text-sm font-semibold text-[#142D22]">
                 Prefer Instagram?

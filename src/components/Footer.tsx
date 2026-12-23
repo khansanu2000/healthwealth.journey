@@ -1,6 +1,6 @@
-import { ArrowUpRight, Instagram } from 'lucide-react';
+import { ArrowUpRight, Instagram, MessageCircle } from 'lucide-react';
 import { NAV_LINKS } from '../data/content';
-import { SITE_CONFIG } from '../config/siteConfig';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../config/siteConfig';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -28,16 +28,30 @@ export function Footer() {
               </span>
               {SITE_CONFIG.location}
             </p>
-            <a
-              href={SITE_CONFIG.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-[#FAF7F0] underline decoration-[#E3A21A] underline-offset-4 transition-colors hover:text-[#E3A21A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E3A21A]"
-            >
-              <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{SITE_CONFIG.instagramHandle}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </a>
+            <div className="mt-4 flex flex-col items-start gap-2">
+              <a
+                href={buildWhatsAppUrl(
+                  `Hi ${SITE_CONFIG.practitionerName}, I'd like to book a nutrition consultation with ${SITE_CONFIG.brandName}.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center gap-2 text-sm font-medium text-[#FAF7F0] underline decoration-[#E3A21A] underline-offset-4 transition-colors hover:text-[#E3A21A] tabular-nums focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E3A21A]"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{SITE_CONFIG.whatsappDisplay}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center gap-2 text-sm font-medium text-[#FAF7F0] underline decoration-[#E3A21A] underline-offset-4 transition-colors hover:text-[#E3A21A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E3A21A]"
+              >
+                <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{SITE_CONFIG.instagramHandle}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2">

@@ -4,13 +4,14 @@
  * country code + phone digits only (no "+", spaces, or dashes).
  * Example for an Indian number: "919876543210"
  */
-export const WHATSAPP_NUMBER = '910000000000';
+export const WHATSAPP_NUMBER = '918591603392';
 
 export const SITE_CONFIG = {
   brandName: 'Health & Wealth Journey',
   practitionerName: 'Selwyn Dias',
   practitionerRole: 'Nutritionist',
   location: 'Mumbai, India',
+  whatsappDisplay: '+91 8591603392',
   instagramHandle: '@healthwealth.journey',
   instagramUrl: 'https://www.instagram.com/healthwealth.journey',
   images: {
