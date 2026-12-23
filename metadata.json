@@ -1,0 +1,6 @@
+{
+  "name": "Health & Wealth Journey",
+  "description": "Nutrition coaching by Selwyn Dias, Nutritionist in Mumbai. Personalised, sustainable guidance for fat loss, muscle gain, and everyday healthy habits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
