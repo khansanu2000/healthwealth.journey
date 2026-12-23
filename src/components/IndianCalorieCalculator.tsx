@@ -409,7 +409,7 @@ export function IndianCalorieCalculator() {
               className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#E3A21A] px-5 py-3 text-sm font-semibold text-[#142D22] transition-colors duration-150 hover:bg-[#CE9112] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F5C43]"
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Discuss this meal on WhatsApp</span>
+              <span>WhatsApp · {SITE_CONFIG.whatsappDisplay}</span>
             </a>
           </div>
         </div>
