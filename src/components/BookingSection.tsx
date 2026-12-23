@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Check, Copy, ExternalLink, Instagram, MessageCircle } from 'lucide-react';
 import { GOAL_OPTIONS } from '../data/content';
-import { SITE_CONFIG, buildWhatsAppUrl } from '../config/siteConfig';
+import { SITE_CONFIG, WHATSAPP_NUMBER, buildWhatsAppUrl } from '../config/siteConfig';
 import { useReveal } from '../hooks/useReveal';
 
 interface BookingSectionProps {
@@ -245,8 +245,12 @@ export function BookingSection({
                     <span>Continue to WhatsApp</span>
                   </button>
 
-                  <p className="text-xs text-[#526258]">
-                    Opens WhatsApp pre-filled. No data is stored.
+                  <p className="text-xs text-[#526258] tabular-nums">
+                    Opens{' '}
+                    <span className="font-medium text-[#1F5C43]">
+                      wa.me/{WHATSAPP_NUMBER.replace(/\D/g, '')}
+                    </span>{' '}
+                    pre-filled. No data is stored.
                   </p>
                 </div>
               </div>
