@@ -38,21 +38,17 @@ export function BuildYourThali() {
   const handleDietModeChange = (nextMode: DietMode) => {
     setDietMode(nextMode);
     if (nextMode === 'veg') {
-      const nonVegIds = new Set(nonVegProteins.map((item) => item.id));
+      const vegIds = new Set(vegProteins.map((item) => item.id));
       setSelectedProtein((prev) => {
-        const filtered = prev.filter((id) => !nonVegIds.has(id));
+        const filtered = prev.filter((id) => vegIds.has(id));
         return filtered.length > 0 ? filtered : ['dal'];
       });
     } else {
-      // Pre-select one popular non-veg item when switching if none is picked yet
-      const hasNonVeg = selectedProtein.some((id) =>
-        nonVegProteins.some((item) => item.id === id)
-      );
-      if (!hasNonVeg) {
-        setSelectedProtein((prev) =>
-          prev.includes('grilled-chicken') ? prev : [...prev, 'grilled-chicken']
-        );
-      }
+      const nonVegIds = new Set(nonVegProteins.map((item) => item.id));
+      setSelectedProtein((prev) => {
+        const filtered = prev.filter((id) => nonVegIds.has(id));
+        return filtered.length > 0 ? filtered : ['grilled-chicken'];
+      });
     }
   };
 
@@ -77,7 +73,7 @@ export function BuildYourThali() {
   );
 
   const availableProteins =
-    dietMode === 'veg' ? vegProteins : [...vegProteins, ...nonVegProteins];
+    dietMode === 'veg' ? vegProteins : nonVegProteins;
 
   const activeProteinItems: ThaliOption[] = availableProteins.filter((item) =>
     selectedProtein.includes(item.id)
@@ -371,7 +367,7 @@ export function BuildYourThali() {
               </div>
             </div>
 
-            {/* Quarter: Protein (Veg + optional Non-veg submenu) */}
+            {/* Quarter: Protein (strictly filtered by Vegetarian / Non-veg switch) */}
             <div className="rounded-3xl border border-[#E3DDD0] bg-[#FFFEFB] p-5 sm:p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-lg font-semibold text-[#152922] sm:text-xl">
@@ -379,45 +375,45 @@ export function BuildYourThali() {
                 </h3>
                 <span className="text-xs font-medium text-[#765214]">
                   25% of plate ·{' '}
-                  {dietMode === 'veg' ? 'Vegetarian' : 'Veg + Non-veg'}
+                  {dietMode === 'veg' ? 'Vegetarian' : 'Non-veg'}
                 </span>
               </div>
 
-              <div className="mt-4">
-                <p className="mb-2 text-xs font-medium text-[#5D6B63]">
-                  Vegetarian options
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {vegProteins.map((item) => {
-                    const active = selectedProtein.includes(item.id);
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => toggleItem(item.id, setSelectedProtein)}
-                        className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] ${
-                          active
-                            ? 'border-[#DDA23B] bg-[#DDA23B] text-[#152922]'
-                            : 'border-[#E3DDD0] bg-[#FBF8F2] text-[#304039] hover:border-[#DDA23B]'
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        <span
-                          className={`text-xs tabular-nums ${
-                            active ? 'text-[#152922]/75' : 'text-[#5D6B63]'
+              {dietMode === 'veg' ? (
+                <div className="mt-4">
+                  <p className="mb-2 text-xs font-medium text-[#5D6B63]">
+                    Vegetarian options
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {vegProteins.map((item) => {
+                      const active = selectedProtein.includes(item.id);
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => toggleItem(item.id, setSelectedProtein)}
+                          className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] ${
+                            active
+                              ? 'border-[#DDA23B] bg-[#DDA23B] text-[#152922]'
+                              : 'border-[#E3DDD0] bg-[#FBF8F2] text-[#304039] hover:border-[#DDA23B]'
                           }`}
                         >
-                          · {item.calories} kcal
-                        </span>
-                      </button>
-                    );
-                  })}
+                          <span>{item.label}</span>
+                          <span
+                            className={`text-xs tabular-nums ${
+                              active ? 'text-[#152922]/75' : 'text-[#5D6B63]'
+                            }`}
+                          >
+                            · {item.calories} kcal
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-
-              {dietMode === 'non-veg' && (
-                <div className="mt-5 border-t border-[#E3DDD0] pt-4">
+              ) : (
+                <div className="mt-4">
                   <p className="mb-2 text-xs font-semibold text-[#9B4A28]">
                     Non-veg menu
                   </p>
